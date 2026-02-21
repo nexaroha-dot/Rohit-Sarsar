@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-bg: #0A0A0A;
+  --color-surface: #111111;
+  --color-surface-hover: #141414;
+  --color-accent-cyan: #00E5FF;
+  --color-accent-purple: #8A2BE2;
+  --color-text-primary: #F0F0F0;
+  --color-text-secondary: #888888;
+  --color-border: #1E1E1E;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text-primary font-sans selection:bg-accent-cyan/30 selection:text-accent-cyan;
+    cursor: none;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10;
+  }
+  
+  .glass-card {
+    @apply backdrop-blur-xl bg-surface/80 border border-border transition-all duration-300 hover:border-accent-cyan/30 hover:shadow-[0_0_24px_rgba(0,229,255,0.07)];
+  }
+
+  .btn-primary {
+    @apply px-8 py-4 bg-accent-cyan text-bg font-bold rounded-none transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply px-8 py-4 border border-accent-cyan text-accent-cyan font-bold rounded-none transition-all duration-300 hover:bg-accent-cyan/10 hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .label-mono {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-accent-cyan;
+  }
+}
+
+/* Custom Cursor Styles */
+.cursor-dot {
+  @apply fixed top-0 left-0 w-1.5 h-1.5 bg-accent-cyan rounded-full pointer-events-none z-[9999];
+  transform: translate(-50%, -50%);
+}
+
+.cursor-ring {
+  @apply fixed top-0 left-0 w-8 h-8 border border-accent-cyan/50 rounded-full pointer-events-none z-[9998] transition-transform duration-150 ease-out;
+  transform: translate(-50%, -50%);
+}
+
+/* Hide cursor on mobile */
+@media (max-width: 1024px) {
+  body { cursor: auto; }
+  .cursor-dot, .cursor-ring { display: none; }
+}
